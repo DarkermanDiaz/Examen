@@ -1,0 +1,52 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Examen {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        boolean salir = false;
+        String entrada;
+        int suma = 0;
+        do {
+            System.out.println("Introduce cuantos numeros quieres introducir, o escribe salir para cerrar el programa: ");
+            entrada = sc.nextLine();
+            if (entrada.toLowerCase().equals("salir")) {
+                System.out.println("Adios");
+                salir = true;
+                break;
+            }
+            try {
+                int num = Integer.parseInt(entrada);
+                List<Integer> numeros = new ArrayList<>();
+                for (int i = 0; i < num; i++) {
+                    System.out.println("Introduce el numero " + (i + 1) + ": ");
+                    entrada = sc.nextLine();
+                    try {
+                        numeros.add(Integer.parseInt(entrada));
+                    } catch (Exception e) {
+                        System.out.println("Introduce un numero entero valido");
+                        i--;
+                    }
+                }
+                for (int numero : numeros) {
+                    if (numero>10){
+                        numeros.remove(numeros.indexOf(numero));
+                    }
+                }
+                for (int numero : numeros) {
+                    numeros.set(numeros.indexOf(numero), numero*2);
+                }
+                for (Integer numero : numeros) {
+                    suma += numero;
+                }
+                System.out.println("La suma de los numeros es: " + suma);
+
+            } catch (Exception e) {
+                System.out.println("Comando no valido");
+            }
+
+        } while (!salir);
+        sc.close();
+    }
+}
